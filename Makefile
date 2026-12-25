@@ -1,6 +1,11 @@
 start:
-	docker run -it -v "$(pwd)/mediamtx.yml:/mediamtx.yml:ro"   --network=host   -p 8554:8554   -p 1935:1935 bluenviron/mediamtx:latest-ffmpeg
+	docker compose up
 
 start-as-service:
-	docker run -d --restart unless-stopped -v "$(pwd)/mediamtx.yml:/mediamtx.yml:ro"   --network=host   -p 8554:8554 -p 1935:1935 bluenviron/mediamtx
+	docker compose up -d
 
+stop:
+	docker compose down
+
+logs:
+	docker compose logs -f
