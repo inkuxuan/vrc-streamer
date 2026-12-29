@@ -35,6 +35,8 @@
 - `1935/tcp` - RTMP 推流
 - `8554/tcp` - RTSP 播放
 
+`docker-compose.yml` 仅映射以上两个端口；未使用的协议（HLS、WebRTC、SRT）已在 `mediamtx.yml` 中禁用。
+
 ## 工作原理
 
 OBS 向秘密 RTMP 路径（串流密钥）推流。MediaMTX 将该路径代理到 `/live`，即公开的播放端点。这样，VRChat 播放器日志中不会显示串流密钥。

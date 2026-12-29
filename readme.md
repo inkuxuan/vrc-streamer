@@ -37,6 +37,8 @@ Ensure the following ports are open:
 - `1935/tcp` - RTMP ingest
 - `8554/tcp` - RTSP playback
 
+Only these two ports are published by `docker-compose.yml`; unused protocols (HLS, WebRTC, and SRT) are disabled in `mediamtx.yml`.
+
 ## How it works
 
 OBS publishes to a secret RTMP path (the stream key). MediaMTX is configured to proxy that path to `/live`, which is the public playback endpoint. This way the stream key is never visible in VRChat player logs.
