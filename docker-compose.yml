@@ -2,9 +2,16 @@ services:
   mediamtx:
     image: bluenviron/mediamtx:latest-ffmpeg
     container_name: mediamtx
-    network_mode: host
+    ports:
+      - "1935:1935"   # RTMP ingest (OBS)
+      - "8554:8554"   # RTSP playback (VRChat)
     restart: unless-stopped
     env_file: .env
     volumes:
       - ./mediamtx.yml:/mediamtx.yml.template:ro
     entrypoint: ["/bin/sh", "-c", "sed \"s|\\$${STREAM_KEY}|$$STREAM_KEY|g\" /mediamtx.yml.template > /mediamtx.yml && /mediamtx"]
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
